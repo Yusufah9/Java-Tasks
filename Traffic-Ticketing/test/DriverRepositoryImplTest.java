@@ -155,5 +155,6 @@ public class DriverRepositoryImplTest {
 
 
 
-// javac -d out -cp junit-platform-console-standalone-1.11.0.jar src/com/lastma/data/models/*.java src/com/lastma/data/repositories/*.java test/*.java && java -jar junit-platform-console-standalone-1.11.0.jar --class-path out --scan-class-path
+//   javac -d out -cp junit-platform-console-standalone-1.11.0.jar $(find src test -name "*.java") && java -jar junit-platform-console-standalone-1.11.0.jar --class-path out --scan-class-path
+
 
