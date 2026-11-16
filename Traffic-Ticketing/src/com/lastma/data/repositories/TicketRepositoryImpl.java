@@ -3,6 +3,7 @@ package com.lastma.data.repositories;
 import com.lastma.data.models.Ticket;
 import java.util.ArrayList;
 
+@SuppressWarnings("unchecked")
 public class TicketRepositoryImpl implements TicketRepository {
     private ArrayList tickets = new ArrayList();
     private int lastGeneratedId = 0;
@@ -37,6 +38,7 @@ public class TicketRepositoryImpl implements TicketRepository {
         return ticket;
     }
 
+    
     @Override
     public Ticket findById(int id) {
         for (int count = 0; count < tickets.size(); count++) {

@@ -127,26 +127,26 @@ public class TicketServiceImplTest {
 
     @Test
     public void testThatIFindUnpaidAndPaidTicketsResultIsCorrectTicketsReturned() {
-        Ticket t1 = new Ticket(1, 1, "LAG-111-AA", ViolationType.SPEEDING, 10000.0, "Ikeja");
-        Ticket t2 = new Ticket(2, 2, "LAG-222-BB", ViolationType.ILLEGAL_PARKING, 10000.0, "Marina");
+        Ticket firstTicket = new Ticket(1, 1, "LAG-111-AA", ViolationType.SPEEDING, 10000.0, "Ikeja");
+        Ticket secondTicket = new Ticket(2, 2, "LAG-222-BB", ViolationType.ILLEGAL_PARKING, 10000.0, "Marina");
 
-        ticketService.save(t1);
-        ticketService.save(t2);
-        ticketService.payTicket(t1.getId(), 10000.0);
+        ticketService.save(firstTicket);
+        ticketService.save(secondTicket);
+        ticketService.payTicket(firstTicket.getId(), 10000.0);
 
         ArrayList unpaid = ticketService.findUnpaidTickets();
         ArrayList paid = ticketService.findPaidTickets();
 
         assertEquals(1, unpaid.size());
         assertEquals(1, paid.size());
-        assertEquals(t2.getId(), ((Ticket) unpaid.get(0)).getId());
-        assertEquals(t1.getId(), ((Ticket) paid.get(0)).getId());
+        assertEquals(secondTicket.getId(), ((Ticket) unpaid.get(0)).getId());
+        assertEquals(firstTicket.getId(), ((Ticket) paid.get(0)).getId());
     }
 
     @Test
     public void testThatIDeleteTicketByIdResultIsTicketRemovedAndCountDecreased() {
-        Ticket firstTicket = new Ticket(1, 1, "LAG-001", ViolationType.SPEEDING, 10000.0, "Loc 1");
-        Ticket secondTicket = new Ticket(2, 2, "LAG-002", ViolationType.SPEEDING, 10000.0, "Loc 2");
+        Ticket firstTicket = new Ticket(1, 1, "LAG-101-AA", ViolationType.SPEEDING, 10000.0, "Ikeja");
+        Ticket secondTicket = new Ticket(2, 2, "LAG-102-BB", ViolationType.SPEEDING, 10000.0, "Yaba");
 
         ticketService.save(firstTicket);
         ticketService.save(secondTicket);
@@ -170,8 +170,8 @@ public class TicketServiceImplTest {
 
     @Test
     public void testThatIDeleteAllTicketsResultIsRepositoryIsEmpty() {
-        Ticket firstTicket = new Ticket(1, 1, "LAG-001", ViolationType.SPEEDING, 10000.0, "Loc 1");
-        Ticket secondTicket = new Ticket(2, 2, "LAG-002", ViolationType.SPEEDING, 10000.0, "Loc 2");
+        Ticket firstTicket = new Ticket(1, 1, "LAG-201-AA", ViolationType.SPEEDING, 10000.0, "Ikeja");
+        Ticket secondTicket = new Ticket(2, 2, "LAG-202-BB", ViolationType.SPEEDING, 10000.0, "Yaba");
 
         ticketService.save(firstTicket);
         ticketService.save(secondTicket);
@@ -184,8 +184,8 @@ public class TicketServiceImplTest {
 
     @Test
     public void testThatIFindAllTicketsResultIsAllSavedTicketsReturned() {
-        Ticket firstTicket = new Ticket(1, 1, "LAG-001", ViolationType.SPEEDING, 10000.0, "Loc 1");
-        Ticket secondTicket = new Ticket(2, 2, "LAG-002", ViolationType.SPEEDING, 10000.0, "Loc 2");
+        Ticket firstTicket = new Ticket(1, 1, "LAG-301-AA", ViolationType.SPEEDING, 10000.0, "Ikeja");
+        Ticket secondTicket = new Ticket(2, 2, "LAG-302-BB", ViolationType.SPEEDING, 10000.0, "Yaba");
 
         ticketService.save(firstTicket);
         ticketService.save(secondTicket);

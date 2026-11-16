@@ -1,5 +1,6 @@
 import com.lastma.data.models.Vehicle;
 import com.lastma.data.models.VehicleType;
+import com.lastma.dtos.requests.RegisterVehicleRequest;
 import com.lastma.services.VehicleService;
 import com.lastma.services.VehicleServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -163,5 +164,52 @@ public class VehicleServiceImplTest {
     public void testThatICheckVehicleExistsByIdResultIsFalseWhenVehicleDoesNotExist() {
         boolean vehicleExists = vehicleService.existsById(999);
         assertFalse(vehicleExists);
+    }
+
+    @Test
+    public void testThatIRegisterVehicleResultIsVehicleSavedWithGeneratedId() {
+        RegisterVehicleRequest request = new RegisterVehicleRequest("KJA-123AA", "Toyota", "Corolla", "Silver", VehicleType.CAR, 1);
+        Vehicle registeredVehicle = vehicleService.registerVehicle(request);
+
+        assertNotNull(registeredVehicle);
+        assertTrue(registeredVehicle.getId() > 0);
+        assertEquals("KJA-123AA", registeredVehicle.getPlateNumber());
+        assertEquals("Toyota", registeredVehicle.getMake());
+        assertEquals("Corolla", registeredVehicle.getModel());
+        assertEquals("Silver", registeredVehicle.getColor());
+        assertEquals(VehicleType.CAR, registeredVehicle.getVehicleType());
+        assertEquals(1, registeredVehicle.getDriverId());
+        assertEquals(1, vehicleService.count());
+    }
+
+    @Test
+    public void testThatIRegisterVehicleWithExistingPlateNumberResultIsNull() {
+        RegisterVehicleRequest firstRequest = new RegisterVehicleRequest("KJA-123AA", "Toyota", "Corolla", "Silver", VehicleType.CAR, 1);
+        vehicleService.registerVehicle(firstRequest);
+
+        RegisterVehicleRequest duplicateRequest = new RegisterVehicleRequest("KJA-123AA", "Honda", "Civic", "Black", VehicleType.CAR, 2);
+        Vehicle registeredVehicle = vehicleService.registerVehicle(duplicateRequest);
+
+        assertNull(registeredVehicle);
+        assertEquals(1, vehicleService.count());
+    }
+
+    @Test
+    public void testThatIRegisterVehicleWithNullRequestResultIsNull() {
+        RegisterVehicleRequest request = null;
+        Vehicle registeredVehicle = vehicleService.registerVehicle(request);
+
+        assertNull(registeredVehicle);
+        assertEquals(0, vehicleService.count());
+    }
+
+    @Test
+    public void testThatIRegisterVehicleWithVehicleModelResultIsVehicleSavedWithGeneratedId() {
+        Vehicle vehicle = new Vehicle("KJA-123AA", "Toyota", "Corolla", "Silver", VehicleType.CAR, 1);
+        Vehicle registeredVehicle = vehicleService.registerVehicle(vehicle);
+
+        assertNotNull(registeredVehicle);
+        assertTrue(registeredVehicle.getId() > 0);
+        assertEquals(1, vehicleService.count());
     }
 }

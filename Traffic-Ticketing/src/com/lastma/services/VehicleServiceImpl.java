@@ -3,6 +3,8 @@ package com.lastma.services;
 import com.lastma.data.models.Vehicle;
 import com.lastma.data.repositories.VehicleRepository;
 import com.lastma.data.repositories.VehicleRepositoryImpl;
+import com.lastma.dtos.requests.RegisterVehicleRequest;
+import com.lastma.utils.Mapper;
 import java.util.ArrayList;
 
 public class VehicleServiceImpl implements VehicleService {
@@ -31,6 +33,15 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     public Vehicle registerVehicle(Vehicle vehicle) {
+        return save(vehicle);
+    }
+
+    @Override
+    public Vehicle registerVehicle(RegisterVehicleRequest request) {
+        if (request == null) {
+            return null;
+        }
+        Vehicle vehicle = Mapper.map(request);
         return save(vehicle);
     }
 

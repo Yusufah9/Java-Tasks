@@ -3,6 +3,8 @@ package com.lastma.services;
 import com.lastma.data.models.Officer;
 import com.lastma.data.repositories.OfficerRepository;
 import com.lastma.data.repositories.OfficerRepositoryImpl;
+import com.lastma.dtos.requests.RegisterOfficerRequest;
+import com.lastma.utils.Mapper;
 import java.util.ArrayList;
 
 public class OfficerServiceImpl implements OfficerService {
@@ -31,6 +33,15 @@ public class OfficerServiceImpl implements OfficerService {
 
     @Override
     public Officer registerOfficer(Officer officer) {
+        return save(officer);
+    }
+
+    @Override
+    public Officer registerOfficer(RegisterOfficerRequest request) {
+        if (request == null) {
+            return null;
+        }
+        Officer officer = Mapper.map(request);
         return save(officer);
     }
 

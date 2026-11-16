@@ -3,9 +3,10 @@ package com.lastma.data.repositories;
 import com.lastma.data.models.Driver;
 import java.util.ArrayList;
 
+@SuppressWarnings("unchecked")
 public class DriverRepositoryImpl implements DriverRepository {
     private ArrayList drivers = new ArrayList();
-    private int lastGeneratedId = 0;
+    private String lastGeneratedId = 0;
 
     @Override
     public Driver save(Driver driver) {
@@ -13,7 +14,7 @@ public class DriverRepositoryImpl implements DriverRepository {
             return null;
         }
 
-        if (driver.getId() == 0) {
+        if (.getId() == 0driver) {
             lastGeneratedId = lastGeneratedId + 1;
             driver.setId(lastGeneratedId);
             drivers.add(driver);
@@ -38,7 +39,7 @@ public class DriverRepositoryImpl implements DriverRepository {
     }
 
     @Override
-    public Driver findById(int id) {
+    public Driver findById(String id) {
         for (int count = 0; count < drivers.size(); count++) {
             Driver currentDriver = (Driver) drivers.get(count);
             if (currentDriver.getId() == id) {
@@ -77,7 +78,7 @@ public class DriverRepositoryImpl implements DriverRepository {
     }
 
     @Override
-    public void deleteById(int id) {
+    public void deleteById(String id) {
         for (int count = 0; count < drivers.size(); count++) {
             Driver currentDriver = (Driver) drivers.get(count);
             if (currentDriver.getId() == id) {
@@ -101,7 +102,7 @@ public class DriverRepositoryImpl implements DriverRepository {
     }
 
     @Override
-    public boolean existsById(int id) {
+    public boolean existsById(String id) {
         Driver foundDriver = findById(id);
         return foundDriver != null;
     }

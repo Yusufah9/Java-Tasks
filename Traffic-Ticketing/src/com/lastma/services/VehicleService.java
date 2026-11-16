@@ -1,11 +1,13 @@
 package com.lastma.services;
 
 import com.lastma.data.models.Vehicle;
+import com.lastma.dtos.requests.RegisterVehicleRequest;
 import java.util.ArrayList;
 
 public interface VehicleService {
     Vehicle save(Vehicle vehicle);
     Vehicle registerVehicle(Vehicle vehicle);
+    Vehicle registerVehicle(RegisterVehicleRequest request);
     Vehicle findById(int id);
     Vehicle findVehicleById(int id);
     Vehicle findByPlateNumber(String plateNumber);

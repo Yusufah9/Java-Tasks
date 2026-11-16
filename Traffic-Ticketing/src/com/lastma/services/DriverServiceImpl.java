@@ -3,6 +3,8 @@ package com.lastma.services;
 import com.lastma.data.models.Driver;
 import com.lastma.data.repositories.DriverRepository;
 import com.lastma.data.repositories.DriverRepositoryImpl;
+import com.lastma.dtos.requests.RegisterDriverRequest;
+import com.lastma.utils.Mapper;
 import java.util.ArrayList;
 
 public class DriverServiceImpl implements DriverService {
@@ -31,6 +33,15 @@ public class DriverServiceImpl implements DriverService {
 
     @Override
     public Driver registerDriver(Driver driver) {
+        return save(driver);
+    }
+
+    @Override
+    public Driver registerDriver(RegisterDriverRequest request) {
+        if (request == null) {
+            return null;
+        }
+        Driver driver = Mapper.map(request);
         return save(driver);
     }
 

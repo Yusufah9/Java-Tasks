@@ -3,8 +3,12 @@ package com.lastma.services;
 import com.lastma.data.models.Ticket;
 import com.lastma.data.repositories.TicketRepository;
 import com.lastma.data.repositories.TicketRepositoryImpl;
+import com.lastma.dtos.requests.IssueTicketRequest;
+import com.lastma.dtos.requests.PayTicketRequest;
+import com.lastma.utils.Mapper;
 import java.util.ArrayList;
 
+@SuppressWarnings("unchecked")
 public class TicketServiceImpl implements TicketService {
     private TicketRepository ticketRepository = new TicketRepositoryImpl();
 
@@ -28,6 +32,15 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public Ticket issueTicket(Ticket ticket) {
+        return save(ticket);
+    }
+
+    @Override
+    public Ticket issueTicket(IssueTicketRequest request) {
+        if (request == null) {
+            return null;
+        }
+        Ticket ticket = Mapper.map(request);
         return save(ticket);
     }
 
@@ -114,6 +127,14 @@ public class TicketServiceImpl implements TicketService {
         }
 
         return ticketRepository.save(ticket);
+    }
+
+    @Override
+    public Ticket payTicket(PayTicketRequest request) {
+        if (request == null) {
+            return null;
+        }
+        return payTicket(request.getTicketId(), request.getAmount());
     }
 
     @Override

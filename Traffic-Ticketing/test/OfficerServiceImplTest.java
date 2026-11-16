@@ -111,8 +111,8 @@ public class OfficerServiceImplTest {
 
     @Test
     public void testThatIDeleteAllOfficersResultIsRepositoryIsEmpty() {
-        Officer firstOfficer = new Officer("Officer A", "LST-A", "0801", "a@lastma.gov.ng");
-        Officer secondOfficer = new Officer("Officer B", "LST-B", "0802", "b@lastma.gov.ng");
+        Officer firstOfficer = new Officer("Officer Alpha", "LST-501", "0801111", "alpha@lastma.gov.ng");
+        Officer secondOfficer = new Officer("Officer Beta", "LST-502", "0802222", "beta@lastma.gov.ng");
 
         officerService.save(firstOfficer);
         officerService.save(secondOfficer);
@@ -125,8 +125,8 @@ public class OfficerServiceImplTest {
 
     @Test
     public void testThatIFindAllOfficersResultIsAllSavedOfficersReturned() {
-        Officer firstOfficer = new Officer("Officer A", "LST-A", "0801", "a@lastma.gov.ng");
-        Officer secondOfficer = new Officer("Officer B", "LST-B", "0802", "b@lastma.gov.ng");
+        Officer firstOfficer = new Officer("Officer Alpha", "LST-501", "0801111", "alpha@lastma.gov.ng");
+        Officer secondOfficer = new Officer("Officer Beta", "LST-502", "0802222", "beta@lastma.gov.ng");
 
         officerService.save(firstOfficer);
         officerService.save(secondOfficer);

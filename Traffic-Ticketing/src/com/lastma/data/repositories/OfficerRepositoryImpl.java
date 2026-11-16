@@ -3,6 +3,7 @@ package com.lastma.data.repositories;
 import com.lastma.data.models.Officer;
 import java.util.ArrayList;
 
+@SuppressWarnings("unchecked")
 public class OfficerRepositoryImpl implements OfficerRepository {
     private ArrayList officers = new ArrayList();
     private int lastGeneratedId = 0;

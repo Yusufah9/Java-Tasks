@@ -3,6 +3,7 @@ package com.lastma.data.repositories;
 import com.lastma.data.models.Vehicle;
 import java.util.ArrayList;
 
+@SuppressWarnings("unchecked")
 public class VehicleRepositoryImpl implements VehicleRepository {
     private ArrayList vehicles = new ArrayList();
     private int lastGeneratedId = 0;
